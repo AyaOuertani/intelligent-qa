@@ -1,0 +1,58 @@
+{
+  "reader": "deepset/roberta-base-squad2",
+  "threshold": 0.798828125,
+  "n": 1000,
+  "results": {
+    "K=1": {
+      "total": 1000,
+      "exact": 76.1,
+      "f1": 78.46139055102678,
+      "HasAns_total": 493,
+      "HasAns_exact": 65.31440162271805,
+      "HasAns_f1": 70.10424046861414,
+      "NoAns_total": 507,
+      "NoAns_exact": 86.58777120315582,
+      "NoAns_f1": 86.58777120315582,
+      "balanced_f1": 78.34600583588498
+    },
+    "K=3": {
+      "total": 1000,
+      "exact": 74.4,
+      "f1": 77.29212591696803,
+      "HasAns_total": 493,
+      "HasAns_exact": 72.00811359026369,
+      "HasAns_f1": 77.87449476058424,
+      "NoAns_total": 507,
+      "NoAns_exact": 76.7258382642998,
+      "NoAns_f1": 76.7258382642998,
+      "balanced_f1": 77.30016651244202
+    },
+    "K=5": {
+      "total": 1000,
+      "exact": 72.6,
+      "f1": 75.46178392562604,
+      "HasAns_total": 493,
+      "HasAns_exact": 73.02231237322515,
+      "HasAns_f1": 78.82714792216235,
+      "NoAns_total": 507,
+      "NoAns_exact": 72.18934911242603,
+      "NoAns_f1": 72.18934911242603,
+      "balanced_f1": 75.50824851729419
+    }
+  },
+  "error_attribution": {
+    "K=1": {
+      "retrieval errors": 77,
+      "reading errors": 94
+    },
+    "K=3": {
+      "retrieval errors": 25,
+      "reading errors": 113
+    },
+    "K=5": {
+      "retrieval errors": 18,
+      "reading errors": 115
+    }
+  },
+  "ms_per_question_k5": 503.47011999999813
+}

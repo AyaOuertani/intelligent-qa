@@ -11,7 +11,7 @@ from transformers import (
     AutoTokenizer,
     Trainer,
     TrainingArguments,
-    default_data_collator,
+    DataCollatorWithPadding,
 )
 
 from qa.data import load_split_definition, load_squad_v2
@@ -54,7 +54,7 @@ def main() -> None:
     train, validation = load_train_and_validation(args.max_examples)
 
     def to_features(examples):
-        return prepare_training_features(examples, tokenizer)
+                return prepare_training_features(examples, tokenizer, pad_to_max_length=False)
 
     train_features = train.map(to_features, batched=True, remove_columns=train.column_names)
     validation_features = validation.map(to_features, batched=True, remove_columns=validation.column_names)
@@ -67,7 +67,7 @@ def main() -> None:
         output_dir=args.output_dir,
         num_train_epochs=args.epochs,
         per_device_train_batch_size=args.batch_size,
-        per_device_eval_batch_size=64,
+        per_device_eval_batch_size=16,
         learning_rate=args.learning_rate,  # small: we adjust pretrained weights, not learn from scratch
         weight_decay=0.01,  # mild regularisation
         warmup_steps=int(0.1 * total_steps),  # learning rate rises during the first 10% of steps...
@@ -80,6 +80,7 @@ def main() -> None:
         save_total_limit=2,  # keep only the 2 latest checkpoints on Drive
         logging_steps=100,
         seed=SEED,
+        train_sampling_strategy="group_by_length",  # batch windows of similar length: even less padding
         report_to="none",
     )
     trainer = Trainer(
@@ -87,7 +88,7 @@ def main() -> None:
         args=training_arguments,
         train_dataset=train_features,
         eval_dataset=validation_features,
-        data_collator=default_data_collator,  # windows are already padded to the same length
+        data_collator=DataCollatorWithPadding(tokenizer),
     )
 
     has_checkpoint = any(Path(args.output_dir).glob("checkpoint-*"))
@@ -96,7 +97,10 @@ def main() -> None:
     final_dir = Path(args.output_dir) / "final"
     trainer.save_model(final_dir)
     tokenizer.save_pretrained(final_dir)
-    history = [entry for entry in trainer.state.log_history if "loss" in entry or "eval_loss" in entry]
+    history = [
+        entry for entry in trainer.state.log_history
+        if "loss" in entry or "eval_loss" in entry or "train_runtime" in entry
+    ]
     (final_dir / "training_log.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
     print(f"Saved the trained reader to {final_dir}")
 

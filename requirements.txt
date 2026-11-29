@@ -17,3 +17,9 @@ gensim==4.4.0
 # M7 - reader
 transformers==5.24.1
 accelerate==1.16.0
+
+# M9 - document ingestion
+pymupdf==2.2
+
+# M10 - user interface
+gradio==6.32.0

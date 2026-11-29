@@ -6,7 +6,7 @@ DOC_STRIDE = 128  # overlap between consecutive windows of the same context
 CLS_INDEX = 0  # position of [CLS]: the "no answer" target
 
 
-def tokenize_question_and_context(examples: dict, tokenizer, max_length: int, doc_stride: int):
+def tokenize_question_and_context(examples: dict, tokenizer, max_length: int, doc_stride: int, pad_to_max_length: bool = True):
     #Tokenise question/context pairs; long contexts become several windows
     questions = [q.strip() for q in examples["question"]]
     return tokenizer(
@@ -17,7 +17,7 @@ def tokenize_question_and_context(examples: dict, tokenizer, max_length: int, do
         stride=doc_stride,
         return_overflowing_tokens=True,
         return_offsets_mapping=True,
-        padding="max_length",
+        padding="max_length" if pad_to_max_length else False,
     )
 
 
@@ -43,10 +43,8 @@ def answer_token_positions(offsets, first: int, last: int, start_char: int, end_
 
 
 #Batched function for datasets.map(): adds start_positions / end_positions labels
-def prepare_training_features(
-    examples: dict, tokenizer, max_length: int = MAX_LENGTH, doc_stride: int = DOC_STRIDE
-):
-    encoding = tokenize_question_and_context(examples, tokenizer, max_length, doc_stride)
+def prepare_training_features(examples: dict, tokenizer, max_length: int = MAX_LENGTH, doc_stride: int = DOC_STRIDE, pad_to_max_length: bool = True,):
+    encoding = tokenize_question_and_context(examples, tokenizer, max_length, doc_stride, pad_to_max_length)
     example_of_feature = encoding.pop("overflow_to_sample_mapping")  # window -> its source example
     offset_mapping = encoding.pop("offset_mapping")
 
