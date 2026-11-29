@@ -1,0 +1,1 @@
+- Segmentation ignores paragraph breaks, so passages can mix topics. Test in M9: compare current segmenter vs. closing passages at paragraph breaks (min ~60 words) on the user-document set.
