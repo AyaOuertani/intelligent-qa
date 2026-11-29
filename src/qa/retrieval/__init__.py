@@ -1,0 +1,1 @@
+"""Passage retrievers. All share the interface in qa.retrieval.base.Retriever."""

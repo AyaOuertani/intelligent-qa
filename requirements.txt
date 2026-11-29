@@ -5,3 +5,6 @@ pytest==9.2.0
 datasets==5.2.0
 matplotlib==3.11.2
 nltk == 3.10.4
+
+# M4 - TF-IDF retrieval
+scikit-learn==1.9.1
