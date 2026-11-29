@@ -2,7 +2,7 @@
 
 An NLP system that answers English questions about a document by **retrieving** the most relevant passages and **extracting** the exact answer span from them, or saying that no reliable answer exists.
 
-> Status: **M1 — data and splits.** This README grows with each milestone.
+> Status: **M2 — preprocessing and segmentation.** This README grows with each milestone.
 
 ## Approach
 
@@ -59,7 +59,7 @@ The split is by article and is fixed in `configs/squad_v2_article_splits.json`. 
 
 - [x] M0 — Repository and environment
 - [x] M1 — Data loading, exploration and splits
-- [ ] M2 — Preprocessing and segmentation
+- [x] M2 — Preprocessing and segmentation
 - [ ] M3 — Evaluation framework
 - [ ] M4 — Experiment A: TF-IDF
 - [ ] M5 — Experiment B: BM25
