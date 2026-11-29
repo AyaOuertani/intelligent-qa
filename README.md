@@ -61,9 +61,9 @@ The split is by article and is fixed in `configs/squad_v2_article_splits.json`. 
 - [x] M1 — Data loading, exploration and splits
 - [x] M2 — Preprocessing and segmentation
 - [X] M3 — Evaluation framework
-- [ ] M4 — Experiment A: TF-IDF
-- [ ] M5 — Experiment B: BM25
-- [ ] M6 — Experiment C: semantic retrieval
+- [X] M4 — Experiment A: TF-IDF
+- [X] M5 — Experiment B: BM25
+- [X] M6 — Experiment C: semantic retrieval
 - [ ] M7 — Experiment D: reader fine-tuning
 - [ ] M8 — Experiment E: end-to-end pipeline
 - [ ] M9 — Document ingestion
