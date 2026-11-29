@@ -1,0 +1,162 @@
+{
+  "document": {
+    "B1 BM25 (M5 choice)": {
+      "questions": 8309,
+      "recall@1": 0.8375255746780599,
+      "precision@1": 0.8375255746780599,
+      "mrr": 0.8923041402270357,
+      "recall@5": 0.9605247322180768,
+      "precision@5": 0.19210494644361537,
+      "recall@10": 0.9800216632567096,
+      "precision@10": 0.09800216632567096,
+      "expected_random_recall@1": 0.023421005816230127,
+      "index_seconds": 3.0721388000001753,
+      "ms_per_question": 0.33101335900799417
+    },
+    "C1 GloVe average": {
+      "questions": 8309,
+      "recall@1": 0.5242508123721266,
+      "precision@1": 0.5242508123721266,
+      "mrr": 0.6508170445238606,
+      "recall@5": 0.8064749067276448,
+      "precision@5": 0.16129498134552894,
+      "recall@10": 0.8904802021903959,
+      "precision@10": 0.0890480202190396,
+      "expected_random_recall@1": 0.023421005816230127,
+      "index_seconds": 1.24739430000227,
+      "ms_per_question": 0.08285729931467758
+    },
+    "C2a SBERT msmarco": {
+      "questions": 8309,
+      "recall@1": 0.6195691418943314,
+      "precision@1": 0.6195691418943314,
+      "mrr": 0.7214141171994028,
+      "recall@5": 0.8424599831508003,
+      "precision@5": 0.16849199663016007,
+      "recall@10": 0.9114213503430015,
+      "precision@10": 0.09114213503430016,
+      "expected_random_recall@1": 0.023421005816230127,
+      "index_seconds": 12.185018899999704,
+      "ms_per_question": 10.046559634131908
+    },
+    "C2b SBERT all-MiniLM (saw SQuAD)": {
+      "questions": 8309,
+      "recall@1": 0.7592971476711999,
+      "precision@1": 0.7592971476711999,
+      "mrr": 0.8433869814533309,
+      "recall@5": 0.9513780238295824,
+      "precision@5": 0.19027560476591648,
+      "recall@10": 0.9790588518473944,
+      "precision@10": 0.09790588518473944,
+      "expected_random_recall@1": 0.023421005816230127,
+      "index_seconds": 7.486552500005928,
+      "ms_per_question": 8.280707858948608
+    },
+    "C2c SBERT multi-qa (saw SQuAD)": {
+      "questions": 8309,
+      "recall@1": 0.7440125165483211,
+      "precision@1": 0.7440125165483211,
+      "mrr": 0.8296016553431989,
+      "recall@5": 0.938620772656156,
+      "precision@5": 0.1877241545312312,
+      "recall@10": 0.974124443374654,
+      "precision@10": 0.0974124443374654,
+      "expected_random_recall@1": 0.023421005816230127,
+      "index_seconds": 9.365237699996214,
+      "ms_per_question": 7.928411060296152
+    },
+    "C3 hybrid BM25 + C2a (RRF)": {
+      "questions": 8309,
+      "recall@1": 0.7472620050547599,
+      "precision@1": 0.7472620050547599,
+      "mrr": 0.8312581105651762,
+      "recall@5": 0.9342881213142376,
+      "precision@5": 0.18685762426284752,
+      "recall@10": 0.9760500661932844,
+      "precision@10": 0.09760500661932844,
+      "expected_random_recall@1": 0.023421005816230127,
+      "index_seconds": 12.082433699997637,
+      "ms_per_question": 8.794772379346673
+    }
+  },
+  "collection": {
+    "B1 BM25 (M5 choice)": {
+      "questions": 8309,
+      "recall@1": 0.7994945240101096,
+      "precision@1": 0.7994945240101096,
+      "mrr": 0.8599944942532444,
+      "recall@5": 0.9364544469851968,
+      "precision@5": 0.18729088939703936,
+      "recall@10": 0.9588398122517752,
+      "precision@10": 0.09588398122517752,
+      "expected_random_recall@1": 0.0005277044854881266,
+      "index_seconds": 2.0845644999990327,
+      "ms_per_question": 0.6880008063544277
+    },
+    "C1 GloVe average": {
+      "questions": 8309,
+      "recall@1": 0.3933084607052594,
+      "precision@1": 0.3933084607052594,
+      "mrr": 0.5076760774348725,
+      "recall@5": 0.6415934528824166,
+      "precision@5": 0.12831869057648332,
+      "recall@10": 0.7305331568179083,
+      "precision@10": 0.07305331568179083,
+      "expected_random_recall@1": 0.0005277044854881266,
+      "index_seconds": 0.8369299000005412,
+      "ms_per_question": 0.32056609700340044
+    },
+    "C2a SBERT msmarco": {
+      "questions": 8309,
+      "recall@1": 0.552051991816103,
+      "precision@1": 0.552051991816103,
+      "mrr": 0.6433775036654152,
+      "recall@5": 0.7506318449873631,
+      "precision@5": 0.15012636899747261,
+      "recall@10": 0.8159826693946324,
+      "precision@10": 0.08159826693946323,
+      "expected_random_recall@1": 0.0005277044854881266,
+      "index_seconds": 5.5126919000013,
+      "ms_per_question": 14.005501396076609
+    },
+    "C2b SBERT all-MiniLM (saw SQuAD)": {
+      "questions": 8309,
+      "recall@1": 0.7135636057287279,
+      "precision@1": 0.7135636057287279,
+      "mrr": 0.8031630216444142,
+      "recall@5": 0.9152725959802623,
+      "precision@5": 0.18305451919605248,
+      "recall@10": 0.9529425923697196,
+      "precision@10": 0.09529425923697196,
+      "expected_random_recall@1": 0.0005277044854881266,
+      "index_seconds": 5.089760700000625,
+      "ms_per_question": 8.973206186063129
+    },
+    "C2c SBERT multi-qa (saw SQuAD)": {
+      "questions": 8309,
+      "recall@1": 0.6849199663016007,
+      "precision@1": 0.6849199663016007,
+      "mrr": 0.7769612415390618,
+      "recall@5": 0.8930075821398483,
+      "precision@5": 0.17860151642796968,
+      "recall@10": 0.9370562041160188,
+      "precision@10": 0.09370562041160188,
+      "expected_random_recall@1": 0.0005277044854881266,
+      "index_seconds": 5.6077979000001505,
+      "ms_per_question": 9.556257612227663
+    },
+    "C3 hybrid BM25 + C2a (RRF)": {
+      "questions": 8309,
+      "recall@1": 0.6827536406306415,
+      "precision@1": 0.6827536406306415,
+      "mrr": 0.7719319044333292,
+      "recall@5": 0.8782043567216271,
+      "precision@5": 0.17564087134432543,
+      "recall@10": 0.9339270670357444,
+      "precision@10": 0.09339270670357444,
+      "expected_random_recall@1": 0.0005277044854881266,
+      "index_seconds": 8.40842320000047,
+      "ms_per_question": 10.569990540377834
+    }
+  }
+}
